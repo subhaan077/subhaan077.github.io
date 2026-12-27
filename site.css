@@ -1,0 +1,33 @@
+:root{color-scheme:light;--bg:#fafaf6;--ink:#152a26;--accent:#086b58;--muted:#485d58;--line:#ccd6cf;--panel:#fff}
+:root[data-mode=dark]{color-scheme:dark;--bg:#101b1a;--ink:#f0f6f0;--accent:#88efd0;--line:#334844;--muted:#b7c9c4;--panel:#1a2a28}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:auto;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif;max-width:1210px;padding:0 clamp(18px,5vw,66px)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}a:hover,summary:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;top:-90px}.skip:focus{top:1rem;background:var(--bg)}
+header,nav,footer,.wordmark,.bar,.actions,#filters{display:flex;align-items:center;gap:clamp(12px,2vw,28px);flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line)}
+header a{text-decoration:none}nav,footer,.actions{font-size:.91rem;font-weight:600}.wordmark{font-size:22px;font-weight:750;letter-spacing:-1px;gap:10px}
+button,select{font:inherit;color:inherit;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;cursor:pointer}
+#mode,#close{width:44px;font-size:20px;padding:3px;border-radius:50%}
+.intro{padding:clamp(48px,7vw,88px) 0 62px}.label{font:600 .78rem/1.5 ui-monospace,monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.052em;line-height:1.06}h1{font-size:clamp(2.75rem,7.85vw,6.9rem);margin:20px 0 26px;font-weight:650}
+em{font-family:Georgia,serif;font-weight:400;color:var(--accent)}.intro p:last-child{max-width:685px;font-size:clamp(1rem,1.7vw,1.27rem);color:var(--muted)}
+section:not(.intro),footer{border-top:1px solid var(--line);padding:34px 0 65px}h2{font-size:clamp(2rem,4vw,2.7rem);margin-bottom:26px}h3{font-size:2.1rem}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+article{display:flex;flex-direction:column;gap:14px}article p:not(.label),#screens p,.notes p{color:var(--muted)}.stack{font-size:.9rem;font-weight:600;margin-top:auto}
+.cover{aspect-ratio:1.5;overflow:hidden;display:flex;justify-content:center;border-radius:18px;margin-bottom:10px;align-items:flex-start}
+.shop{background:#eedadf}.app{background:#c5e6dc;gap:5%}.cover img{height:auto;box-shadow:0 10px 32px #13242126;border-radius:9px}
+.shop img{width:90%;margin-top:6%}.app img{width:32%;margin-top:6%}.app img+img{margin-top:14%}
+.actions{color:var(--accent);margin-top:4px}.actions a:first-child{padding:9px 17px;background:var(--ink);color:var(--bg);border-radius:10px;text-decoration:none}
+#filters{margin:24px 0;gap:14px}label{font-size:.9rem;font-weight:650;display:grid;gap:5px}select{min-width:132px}
+#gallery{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr))}
+#gallery.desktop{grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))}
+#gallery button{padding:0;overflow:hidden;text-align:left;font-weight:600;font-size:.95rem}
+#gallery img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top;background:var(--panel)}
+#gallery.desktop img{aspect-ratio:1425/866}#gallery span{display:block;padding:12px}
+dialog{max-width:min(95vw,1150px);max-height:96dvh;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:var(--panel);padding:14px}
+dialog::backdrop{background:#021514cf}#preview{display:block;object-fit:contain;max-height:68dvh;max-width:100%;margin:10px auto}
+.bar{font-size:.88rem;gap:4px}.bar button{padding:5px 9px}body:has(dialog[open]){overflow:hidden}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600}.notes p{max-width:72ch;margin-top:14px}
+@media(max-width:690px){.projects{grid-template-columns:1fr}header{padding:14px 0;gap:6px}nav{width:100%;justify-content:space-between;font-size:.86rem}#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gallery span{font-size:.8rem;padding:8px}.intro{padding:42px 0}.bar{font-size:.78rem}select{min-width:100px}}

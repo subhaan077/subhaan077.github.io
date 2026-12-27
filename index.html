@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subhaan — Web &amp; Android developer</title>
+  <meta name="description" content="Explore Cutie’s Craft, a crochet storefront, and Hisaab, an offline Android ledger. Browse real screens and read the engineering decisions behind both projects.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header>
+  <a href="./" class="wordmark"><img src="mark.svg" width="36" height="36" alt="">Subhaan</a>
+  <nav aria-label="Main"><a href="#work">Projects</a><a href="#screens">Screens</a><a href="https://github.com/subhaan077">GitHub ↗</a>
+    <button type="button" id="mode" hidden aria-label="Switch theme">◐</button>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="label">Full-stack developer &nbsp; / &nbsp; Web + Android</p>
+    <h1>Making everyday<br>tasks <em>simpler.</em></h1>
+    <p>I’m Subhaan. I build software for the people who use it every day, from a crochet studio taking custom orders to roommates splitting their monthly bills.</p>
+  </section>
+  <section id="work" aria-labelledby="projects">
+    <h2 id="projects">Selected work</h2>
+    <div class="projects">
+      <article>
+        <a class="cover shop" href="https://cutiescraft-next.vercel.app" aria-label="Visit the Cutie’s Craft store"><img src="assets/craft-desktop-home.jpg" alt="Cutie’s Craft homepage with handmade crochet" width="1425" height="866"></a>
+        <p class="label">01 &nbsp; / &nbsp; Web · E-commerce</p>
+        <h3>Cutie’s Craft</h3>
+        <p>A crochet storefront for a studio in Quetta. Shoppers can build a gift box or send a custom request, and the team manages its catalog in a separate dashboard.</p>
+        <p class="stack">Next.js · TypeScript · Supabase · Clerk</p>
+        <div class="actions"><a href="https://cutiescraft-next.vercel.app">Visit shop ↗</a><a href="https://github.com/subhaan077/cuties-craft">Case study ↗</a></div>
+      </article>
+      <article>
+        <a class="cover app" href="https://github.com/subhaan077/hisaab" aria-label="Explore Hisaab"><img src="assets/khata-phone-dark-home.jpg" alt="Hisaab balance in dark mode" width="390" height="844"><img src="assets/khata-phone-light-payments.jpg" alt="Hisaab partial payments in light mode" width="390" height="844"></a>
+        <p class="label">02 &nbsp; / &nbsp; Android · Offline</p>
+        <h3>Hisaab</h3>
+        <p>A shared ledger for roommates. Split a dinner, record instalments and carry unpaid balances into the next month. Available in English, Roman Urdu and Urdu.</p>
+        <p class="stack">React · TypeScript · Java · Android WebView</p>
+        <div class="actions"><a href="https://github.com/subhaan077/hisaab/releases/latest/download/Hisaab.apk">Get APK ↓</a><a href="https://github.com/subhaan077/hisaab">Case study ↗</a></div>
+      </article>
+    </div>
+  </section>
+  <section id="screens" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Screen gallery</h2>
+    <p>Browse real interfaces at phone and desktop widths. Hisaab uses sample data. The shop appears in its original theme.</p>
+    <div id="filters" hidden>
+      <label>Project<select id="project"><option value="craft">Cutie’s Craft</option><option value="khata">Hisaab</option></select></label>
+      <label>Layout<select id="layout"><option value="phone">Phone</option><option value="desktop">Desktop</option></select></label>
+      <label id="theme-filter" hidden>App theme<select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+    </div>
+    <div id="gallery">
+      <a href="https://github.com/subhaan077/cuties-craft/blob/main/GALLERY.md">Cutie’s Craft gallery ↗</a>
+      <a href="https://github.com/subhaan077/hisaab/blob/main/GALLERY.md">Hisaab gallery ↗</a>
+    </div>
+    <dialog aria-labelledby="caption">
+      <div class="bar"><strong id="caption"></strong><button id="close" aria-label="Close preview">✕</button></div>
+      <img id="preview" alt="">
+      <div class="bar"><button id="prev">← Previous</button><span id="position" aria-live="polite"></span><button id="next">Next →</button></div>
+    </dialog>
+  </section>
+  <section class="notes">
+    <h2>Behind the screens</h2>
+    <details><summary>How does Hisaab keep a carried balance separate?</summary><p>When Ali pays Rs. 3,000 for three people, two friends owe him Rs. 1,000 each. If one pays Rs. 300, the remaining Rs. 1,700 moves to the next ledger as its opening balance. New spending stays at zero. The old ledger is locked so the same balance cannot be settled twice.</p></details>
+    <details><summary>Why does the store wait to ask for sign-in?</summary><p>Customers can browse and check delivery charges before creating an account. For example, the gallery shows a Rs. 200 bookmark and Rs. 250 delivery. Sign-in comes at checkout so the order can be linked to the customer’s history.</p></details>
+  </section>
+</main>
+<footer><span>Subhaan · @subhaan077</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="https://github.com/subhaan077">GitHub ↗</a></footer>
+</body>
+</html>
