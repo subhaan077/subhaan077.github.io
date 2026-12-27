@@ -49,7 +49,7 @@ function render(key, active) {
       input.required = name.endsWith('*')
       if (field === 'link') input.placeholder = 'https://…'
       if (field === 'image') input.placeholder = 'images/project.webp or https://…'
-      if (field === 'stack') input.placeholder = 'React, TypeScript, CSS'
+      if (field === 'stack') input.placeholder = 'React, JavaScript, CSS'
       if (long) { input.rows = 3; label.className = 'wide' }
       input.value = item[field] || ''
       input.oninput = () => {

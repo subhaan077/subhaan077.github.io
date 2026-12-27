@@ -5,7 +5,7 @@
       "title": "Cutie’s Craft",
       "category": "Web store",
       "description": "A storefront for a crochet studio in Quetta. Build a gift box and see delivery costs before signing in.",
-      "stack": "Next.js, TypeScript, Supabase",
+      "stack": "Next.js, JavaScript, Supabase",
       "image": "assets/craft-desktop-home.jpg",
       "button": "Visit shop",
       "link": "https://cutiescraft-next.vercel.app",
@@ -17,7 +17,7 @@
       "title": "Hisaab",
       "category": "Android",
       "description": "Roommates can split bills offline, record partial payments and carry balances into the next month.",
-      "stack": "React, TypeScript, Java",
+      "stack": "React, JavaScript, Java",
       "image": "assets/khata-phone-dark-home.jpg",
       "secondImage": "assets/khata-phone-light-payments.jpg",
       "button": "Get APK",
@@ -30,7 +30,7 @@
       "title": "Contrast Pair",
       "category": "Open source",
       "description": "Check text against its background. A ratio of 4.478 rounds to 4.5, but still fails AA for normal text. This tool checks the full value first.",
-      "stack": "TypeScript, Node.js, WCAG",
+      "stack": "JavaScript, Node.js, WCAG",
       "button": "View code",
       "link": "https://github.com/subhaan077/contrast-pair",
       "secondary": "Read tests",
@@ -40,7 +40,7 @@
   "skills": [
     {
       "title": "Web development",
-      "tools": "Next.js, React, TypeScript, CSS",
+      "tools": "Next.js, React, JavaScript, CSS",
       "link": "craft.html"
     },
     {

@@ -8,7 +8,7 @@ I build web and Android software in Pakistan. Choose a project to see one case s
 
 - [Cutie’s Craft](https://subhaan077.github.io/craft.html) follows a customer building a crochet gift box and checking delivery costs.
 - [Hisaab](https://subhaan077.github.io/hisaab.html) shows how roommates can split expenses, record a partial payment and carry an unpaid balance forward.
-- [Contrast Pair](https://subhaan077.github.io/?project=contrast#work) tests a pair of colours against WCAG thresholds before rounding the displayed ratio. [TypeScript source](https://github.com/subhaan077/contrast-pair)
+- [Contrast Pair](https://subhaan077.github.io/?project=contrast#work) tests a pair of colours against WCAG thresholds before rounding the displayed ratio. [JavaScript source](https://github.com/subhaan077/contrast-pair)
 
 The two case studies include silent videos with written walkthroughs. The gallery contains 91 phone and desktop screenshots, including light and dark Hisaab views. Use a swipe or arrow keys to move through a preview and Escape to close it.
 
