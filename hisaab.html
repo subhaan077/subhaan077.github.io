@@ -17,20 +17,28 @@
   <link rel="stylesheet" href="site.css">
   <script type="module" src="site.js"></script>
 </head>
-<body>
+<body class="case">
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <a href="./" class="wordmark"><img src="mark.svg" width="36" height="36" alt="">Subhaan</a>
-  <nav aria-label="Main"><a href="./#work">Work</a><a href="./#contrast">Code</a><a href="./#about">About</a><a href="./#screens">Gallery</a>
-    <button type="button" id="mode" hidden aria-label="Switch theme">◐</button>
-  </nav>
-</header>
-<main id="main">
+<header class="mast">
+    <a class="back" href="./?project=khata#work">← Projects</a>
+    <nav id="navigation" aria-label="Main">
+
+      <a href="./#skills">Skills</a>
+      <a href="./#about">About</a>
+      <a href="https://github.com/subhaan077">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="utilities">
+      <button id="mode" hidden aria-label="Switch theme"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+      <a class="talk pill" href="./#contact"><span>Let's talk</span><span>Contact</span><i aria-hidden="true">↗</i></a>
+      <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden><span></span></button>
+    </div>
+  </header>
+<main class="wrap" id="main">
   <section class="intro story">
     <p class="label">Android · Offline ledger · v2.2.0</p>
     <h1>Hisaab</h1>
     <p>A friend pays part of a bill. The next month begins. How much is still owed, and how much did the group actually spend this month?</p>
-    <div class="actions"><a href="https://github.com/subhaan077/hisaab/releases/latest/download/Hisaab.apk">Download Android APK ↓</a><a href="#demo">Watch 30s demo ↓</a><a href="./#work">All projects</a></div>
+    <div class="actions"><a href="https://github.com/subhaan077/hisaab/releases/latest/download/Hisaab.apk">Download Android APK ↓</a><a href="#demo">Watch 30s demo ↓</a><a href="./?project=khata#work">All projects</a></div>
   </section>
   <section id="demo" class="walk">
     <video controls playsinline preload="metadata" aria-label="Hisaab silent screen walkthrough" aria-describedby="transcript" src="hisaab.mp4"></video>
@@ -69,6 +77,6 @@
     <div class="actions"><a href="./?project=khata#screens">Explore the gallery →</a><a href="craft.html">Next project · Cutie’s Craft →</a></div>
   </section>
 </main>
-<footer><span>Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="https://github.com/subhaan077">GitHub ↗</a></footer>
+<footer class="wrap"><span>Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="#main">Back to top ↑</a></footer>
 </body>
 </html>

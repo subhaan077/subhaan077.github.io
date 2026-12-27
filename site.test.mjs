@@ -1,17 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
+import { validate } from './content.mjs'
 import { contrast } from './contrast.mjs'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
-for (const page of ['index.html', 'craft.html', 'hisaab.html']) {
+for (const page of ['index.html', 'craft.html', 'hisaab.html','editor.html']) {
   test(page + ' has a title, one heading, valid local links and labelled images', () => {
     const html = read(page)
     assert.match(html, /<title>.+<\/title>/)
     assert.equal(html.match(/<h1>/g)?.length, 1)
     for (const [img] of html.matchAll(/<img [^>]+>/g)) assert.match(img, /alt="/)
     for (const [, path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
-      if (path.startsWith('https:')) continue
+      if (/^(https:|tel:|mailto:)/.test(path)) continue
       const url = new URL(path, 'https://subhaan077.github.io/' + page)
       const file = url.pathname.slice(1) || 'index.html'
       assert.ok(existsSync(new URL(file, import.meta.url)), file)
@@ -32,4 +33,54 @@ test('text palettes meet AA and the demonstration crosses the boundary', () => {
   }
   assert.equal(contrast('#777', '#fff').normalAA, false)
   assert.equal(contrast('#086b58', '#fff').normalAA, true)
+})
+
+const source = () => JSON.parse(read('portfolio.json'))
+test('public data and self-hosted resources exist', () => {
+  const data = validate(source())
+  const paths = [...read('site.css').matchAll(/url\(([^)]+)\)/g)].map(m=>m[1])
+  for (const row of [...data.projects,...data.skills]) {
+    for (const key of ['image','secondImage','video','link','study','secondaryLink']) {
+      if (row[key] && !row[key].startsWith('https://')) paths.push(row[key])
+    }
+  }
+  for (const path of paths) assert.ok(existsSync(new URL(path,import.meta.url)),path)
+})
+test('project and skill changes only need data', () => {
+  const data = source()
+  data.projects.unshift({id:'my-project',title:'Sample',category:'Web',description:'Demo',stack:'CSS',button:'Visit',link:'https://example.com'})
+  data.skills.push({title:'Tooling',tools:'Git'})
+  assert.equal(validate(data).projects[0].id,'my-project')
+})
+test('prevent invalid editor data', () => {
+  const data = source()
+  data.projects.push(data.projects[0])
+  assert.throws(()=>validate(data),/duplicate/)
+  const invalid = source()
+  invalid.skills[0].link = 'javascript:alert(1)'
+  assert.throws(()=>validate(invalid),/HTTPS/)
+  assert.throws(()=>validate({projects:[],skills:[]}),/at least/)
+})
+test('approved contact links and motion preference', () => {
+  const html = read('index.html')
+  assert.match(html,/href="tel:\+923303041714"/)
+  assert.match(html,/href="mailto:subhaanabdul28@gmail\.com"/)
+  assert.match(read('site.css'),/prefers-reduced-motion:reduce/)
+})
+
+test('editor rejects incomplete fields and pairs', () => {
+  const data = source()
+  const sample = {id:'demo',title:'Demo',category:'Tools',description:'A demo',stack:'JS',button:'Visit',link:'https://example.org'}
+  data.projects.push(sample)
+  sample.secondary = 'More'
+  assert.throws(() => validate(data), /secondary/)
+  sample.secondaryLink = 'https://example.org/more'
+  sample.secondImage = 'images/second.webp'
+  assert.throws(() => validate(data), /main image/)
+  sample.image = 'images/first.webp'
+  assert.equal(validate(data).projects.at(-1).title, 'Demo')
+  sample.link = 'github.com/example'
+  assert.throws(() => validate(data), /https:/)
+  sample.link = ''
+  assert.throws(() => validate(data), /project link/)
 })

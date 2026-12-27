@@ -10,105 +10,125 @@
   <meta property="og:description" content="Explore two product case studies, watch a shared bill and a guest cart in action, and try an open-source TypeScript contrast checker.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://subhaan077.github.io/">
-  <meta property="og:image" content="https://subhaan077.github.io/assets/khata-desktop-dark-payments.jpg">
+  <meta property="og:image" content="https://subhaan077.github.io/images/card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="fonts/anton-latin-400.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="images/portrait.webp">
   <link rel="stylesheet" href="site.css">
   <script type="module" src="site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <a href="./" class="wordmark"><img src="mark.svg" width="36" height="36" alt="">Subhaan</a>
-  <nav aria-label="Main"><a href="./#work">Work</a><a href="./#contrast">Code</a><a href="./#about">About</a><a href="./#screens">Gallery</a>
-    <button type="button" id="mode" hidden aria-label="Switch theme">◐</button>
-  </nav>
-</header>
 <main id="main">
-  <section class="intro hero">
-    <div>
-      <p class="label">Web &amp; Android developer · Pakistan</p>
-      <h1>Hi, I’m <em>Subhaan.</em></h1>
-      <p>I build full-stack web apps and offline Android tools. My projects help a crochet studio take orders and roommates settle shared bills.</p>
-      <div class="actions"><a href="#work">View my work ↓</a><a href="https://github.com/subhaan077">GitHub ↗</a></div>
+  <section class="hero" aria-label="Introduction">
+    <header class="mast">
+    <nav id="navigation" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/subhaan077">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="utilities">
+      <button id="mode" hidden aria-label="Switch theme"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+      <a class="talk pill" href="#contact"><span>Let's talk</span><span>Contact</span><i aria-hidden="true">↗</i></a>
+      <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden><span></span></button>
     </div>
-    <div class="specimen" aria-hidden="true">
-      <span>HISAAB &nbsp; / &nbsp; HOSTEL DINNER</span>
-      <strong>Rs. 1,700</strong>Still owed to Ali
-      <div>Ahmed → Ali <b>Rs. 700</b></div>
-      <div>Hassan → Ali <b>Rs. 1,000</b></div>
+  </header>
+    <h1><span class="sr">Subhaan</span><svg viewBox="0 0 1014 271" preserveAspectRatio="none" aria-hidden="true">
+      <text x="0" y="264" style="--i:0">S</text>
+      <text x="138" y="264" style="--i:1">U</text>
+      <text x="280" y="264" style="--i:2">B</text>
+      <text x="424" y="264" style="--i:3">H</text>
+      <text x="574" y="264" style="--i:4">A</text>
+      <text x="719" y="264" style="--i:5">A</text>
+      <text x="865" y="264" style="--i:6">N</text>
+    </svg></h1>
+    <div class="portrait"><img src="images/portrait.webp" width="1254" height="1254" fetchpriority="high" alt="Subhaan"></div>
+    <div class="role">
+      <p>Full-stack<br> developer<span>.</span></p>
+      <p class="eyebrow">Web &nbsp;/&nbsp; Android</p>
     </div>
+    <p class="summary">I build online stores,<br> offline Android apps<br> and open-source tools.</p>
+    <p class="location eyebrow">Based in Pakistan</p>
+    <div class="mobile-copy"><p class="eyebrow">Full-stack developer</p><p>Web &amp; Android &nbsp;/&nbsp; Pakistan</p></div>
+    <a class="jump" href="#work">
+      <span>Scroll down</span><span>Explore projects</span>
+      <b><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 1v36M3 20l17 17 17-17"/></svg></b>
+    </a>
   </section>
-  <section id="work" aria-labelledby="projects">
-    <h2 id="projects">Selected work</h2>
-    <div class="projects">
-      <article>
-        <a class="cover shop" href="craft.html" aria-label="Read the Cutie’s Craft case study"><img src="assets/craft-desktop-home.jpg" alt="Cutie’s Craft homepage with handmade crochet" width="1425" height="866"></a>
-        <p class="label">01 &nbsp; / &nbsp; Web · E-commerce</p>
-        <h3>Cutie’s Craft</h3>
-        <p>A crochet storefront for a studio in Quetta. Shoppers can build a gift box or send a custom request, and the team manages its catalog in a separate dashboard.</p>
-        <p class="stack">Next.js · TypeScript · Supabase · Clerk</p>
-        <div class="actions"><a href="https://cutiescraft-next.vercel.app">Visit shop ↗</a><a href="craft.html">Case study →</a></div>
-      </article>
-      <article>
-        <a class="cover app" href="hisaab.html" aria-label="Explore Hisaab"><img src="assets/khata-phone-dark-home.jpg" alt="Hisaab balance in dark mode" width="390" height="844"><img src="assets/khata-phone-light-payments.jpg" alt="Hisaab payments in light mode" width="390" height="844"></a>
-        <p class="label">02 &nbsp; / &nbsp; Android · Offline</p>
-        <h3>Hisaab</h3>
-        <p>A shared ledger for roommates. Split a dinner, record instalments and carry unpaid balances into the next month. Available in English, Roman Urdu and Urdu.</p>
-        <p class="stack">React · TypeScript · Java · Android WebView</p>
-        <div class="actions"><a href="https://github.com/subhaan077/hisaab/releases/latest/download/Hisaab.apk">Android APK ↓</a><a href="hisaab.html">Case study →</a></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="contrast" class="split">
-    <div>
-      <p class="label">Open source &nbsp; / &nbsp; TypeScript</p>
-      <h2>Contrast Pair</h2>
-      <p>Does grey text on white pass? A ratio of 4.478 looks like 4.5 when rounded. I built this checker to compare the full value before formatting the result.</p>
-      <div class="actions"><a href="https://github.com/subhaan077/contrast-pair">View source ↗</a><a href="https://github.com/subhaan077/contrast-pair/blob/main/index.test.mjs">Read tests ↗</a></div>
-    </div>
-    <div id="lab" hidden>
-      <div id="sample">The quick brown fox</div>
-      <div class="bar">
-        <label>Text <input id="ink" type="color" value="#777777"></label>
-        <label>Background <input id="paper" type="color" value="#ffffff"></label>
-        <button id="example">Try dark green</button>
+  <section id="work" aria-labelledby="work-title">
+    <div class="curve" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="work-head">
+        <div><p class="eyebrow">Projects</p><h2 id="work-title">Selected work<span>.</span></h2></div>
+        <div class="picker" hidden>
+          <label for="project">Choose project</label>
+          <select id="project"></select>
+        </div>
       </div>
-      <output id="score" for="ink paper" aria-live="polite"></output>
+      <p class="sr" role="status" id="project-status"></p>
+      <div id="stage"><span id="contrast"></span></div>
+      <p id="fallback">Explore <a href="craft.html">Cutie’s Craft</a>, <a href="hisaab.html">Hisaab</a> and <a href="https://github.com/subhaan077/contrast-pair">Contrast Pair</a>.</p>
+      <template id="checker"><div id="lab" hidden>
+              <div id="sample">The quick brown fox</div>
+              <div class="bar">
+                <label>Text <input id="ink" type="color" value="#777777"></label>
+                <label>Background <input id="paper" type="color" value="#ffffff"></label>
+                <button id="example">Try dark green</button>
+              </div>
+              <output id="score" for="ink paper" aria-live="polite"></output>
+            </div></template>
+      <section id="screens" aria-labelledby="gallery-title" hidden>
+        <div class="bar">
+          <h3 id="gallery-title" tabindex="-1">Screens</h3>
+          <button id="close-gallery">Close gallery ×</button>
+        </div>
+        <div id="filters">
+          <label>Layout<select id="layout"><option value="phone">Phone</option><option value="desktop">Desktop</option></select></label>
+          <label id="theme-filter">App theme<select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        </div>
+        <div id="gallery"></div>
+        <button id="more" aria-controls="gallery">Show all</button>
+      </section>
+      <noscript><a href="https://github.com/subhaan077/hisaab/blob/main/GALLERY.md">Hisaab screens ↗</a> · <a href="https://github.com/subhaan077/cuties-craft/blob/main/GALLERY.md">Store screens ↗</a></noscript>
     </div>
   </section>
-  <section id="about" class="split">
-    <div><p class="label">About me</p><h2>How I work</h2>
-      <p>I’m a developer based in Pakistan. I start with questions people ask while using a product. What will delivery cost? Who owes me money? Can I still see my records without a connection?</p>
-    </div>
+  <section id="skills" class="wrap bio">
+    <div><p class="eyebrow">Toolkit</p><h2>Skills<span>.</span></h2></div>
+    <div class="list" id="skills-list"><p>Web development, Android and testing.</p></div>
+  </section>
+  <section id="about" class="wrap bio">
+    <div><p class="eyebrow">Based in Pakistan</p><h2>About me<span>.</span></h2></div>
     <div>
-      <h3>Web</h3><p>I use React and Next.js for customer and staff interfaces, Clerk for identity and Supabase for relational data.</p>
-      <h3>Android</h3><p>I pair TypeScript with a Java WebView shell for offline use. I test cases like partial repayments and month-end transfers.</p>
-      <a href="https://github.com/subhaan077">Find me on GitHub ↗</a>
+      <p>I’m Subhaan, a full-stack developer. I like building software around the small decisions people make every day.</p>
+      <p>Can I see delivery costs before I sign up? What if I can only pay half my share of dinner? Those questions shaped <a href="craft.html">Cutie’s Craft</a> and <a href="hisaab.html">Hisaab</a>.</p>
     </div>
   </section>
-  <section id="screens" aria-labelledby="gallery-title">
-    <h2 id="gallery-title">Screen gallery</h2>
-    <p>Browse real interfaces at phone and desktop widths. Hisaab uses sample data. The shop appears in its original theme.</p>
-    <div id="filters" hidden>
-      <label>Project<select id="project"><option value="craft">Cutie’s Craft</option><option value="khata">Hisaab</option></select></label>
-      <label>Layout<select id="layout"><option value="phone">Phone</option><option value="desktop">Desktop</option></select></label>
-      <label id="theme-filter" hidden>App theme<select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  <section id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Let’s talk<span>.</span></h2>
+      <div class="contact-links">
+        <a href="mailto:subhaanabdul28@gmail.com">subhaanabdul28@gmail.com ↗</a>
+        <button id="copy" hidden aria-live="polite">Copy email</button>
+        <a href="tel:+923303041714">+92 330 304 1714 ↗</a>
+        <a href="https://github.com/subhaan077">GitHub ↗</a>
+      </div>
     </div>
-    <div id="gallery">
-      <a href="https://github.com/subhaan077/cuties-craft/blob/main/GALLERY.md">Cutie’s Craft gallery ↗</a>
-      <a href="https://github.com/subhaan077/hisaab/blob/main/GALLERY.md">Hisaab gallery ↗</a>
-    </div>
-    <button id="more" hidden aria-controls="gallery">Show all</button>
-    <dialog aria-labelledby="caption">
-      <div class="bar"><strong id="caption"></strong><button id="close" aria-label="Close preview">✕</button></div>
-      <img id="preview" alt="">
-      <div class="bar"><button id="prev">← Previous</button><span id="position" aria-live="polite"></span><button id="next">Next →</button></div>
-    </dialog>
   </section>
 </main>
-<footer><span>Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="https://github.com/subhaan077">GitHub ↗</a></footer>
+<footer class="wrap"><span>Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="bar"><strong id="caption"></strong><button class="close" aria-label="Close preview">×</button></div>
+  <img id="preview" alt="">
+  <div class="bar"><button id="prev">← Previous</button><span id="position" aria-live="polite"></span><button id="next">Next →</button></div>
+</dialog>
+<dialog id="film" aria-labelledby="film-title">
+  <div class="bar"><strong id="film-title"></strong><button class="close" aria-label="Close video">×</button></div>
+  <video controls playsinline muted aria-label="Silent project walkthrough"></video>
+  <a id="transcript" href="craft.html#demo">Read the walkthrough ↗</a>
+</dialog>
 </body>
 </html>

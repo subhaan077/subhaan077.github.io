@@ -11,4 +11,5 @@ jobs:
         with:
           node-version: 24
       - run: node --check site.js
+      - run: node --check editor.js
       - run: node --test gallery.test.mjs site.test.mjs

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Portfolio editor — Subhaan</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="editor.js"></script>
+  <style>
+    html{scroll-padding-bottom:150px}
+    main{max-width:850px;margin:auto;padding:34px 5% 120px}
+    h1{font-size:clamp(38px,6vw,64px);margin:24px 0}
+    p{margin-bottom:14px}
+    h2{font-size:32px}
+    .bar{margin:38px 0 14px}
+    details{background:white;margin-bottom:10px;border:1px solid var(--rule);border-radius:14px}
+    summary{padding:18px;cursor:pointer;font-weight:700;overflow-wrap:anywhere}
+    .fields{padding:0 18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:16px}
+    input,textarea{font:400 16px DM,sans-serif;min-width:0;width:100%;border:1px solid #847f78;border-radius:7px;padding:10px}
+    .wide{grid-column:1/-1}
+    .tools{display:flex;gap:10px;flex-wrap:wrap}
+    .tools button{font-size:15px}
+    .tools button:last-child{color:var(--accent);margin-left:auto}
+    button:disabled{opacity:.5}
+    a{color:var(--accent);text-decoration:underline}
+    #save{position:sticky;bottom:0;padding:14px 0;background:var(--bg);border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    #save button{font-size:16px}
+    button:hover{border-color:#191918}
+    #notice:empty{display:none}
+    #notice{overflow-wrap:anywhere;font-weight:700;font-size:16px;width:100%;color:var(--accent)}
+    #instructions{margin:50px 0 20px}
+    li{margin-block:10px;overflow-wrap:anywhere}
+    @media(max-width:600px){
+      main{padding-top:22px;font-size:16px}
+      .bar{margin-top:26px}
+      h1{margin-block:18px}
+      h2{font-size:25px}
+      .pill{padding:10px 14px;font-size:15px}
+      #save{gap:6px;padding-block:8px}
+      #save button,#save a,.tools button{font-size:14px;padding:10px}
+      #notice{font-size:14px}
+    }
+    @media(max-height:480px){#save{position:static}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="./">← Portfolio</a>
+  <h1>Portfolio editor</h1>
+  <p>Changes stay in this browser tab. Only someone with GitHub write access can publish them.</p>
+  <p>Open a row to edit it. Move a project to the top to feature it first. Fields marked * are required.</p>
+  <div id="forms" hidden>
+    <div class="bar"><h2>Projects</h2><button id="add-project" class="pill">+ Add project</button></div>
+    <div id="projects"></div>
+    <div class="bar"><h2>Skills</h2><button id="add-skill" class="pill">+ Add skill</button></div>
+    <div id="skills"></div>
+    <details id="instructions" open>
+      <summary>How to publish</summary>
+      <ol>
+        <li>For a new screenshot, <a href="https://github.com/subhaan077/subhaan077.github.io/upload/main/images" target="_blank" rel="noopener">upload a public image to GitHub</a> and commit it. Enter its path, e.g. <code>images/shop.jpg</code>. You can also leave the image blank.</li>
+        <li>Choose Preview to check your changes. Use Back to editor to return to this tab’s draft.</li>
+        <li>Choose Copy JSON, then <a href="https://github.com/subhaan077/subhaan077.github.io/edit/main/portfolio.json" target="_blank" rel="noopener">edit portfolio.json on GitHub</a>. Select all the text in the file and paste. Review your changes, then choose Commit changes on main.</li>
+        <li>Check the <a href="https://github.com/subhaan077/subhaan077.github.io/actions" target="_blank" rel="noopener">deployment</a>. Once live, reload published data here. Only use public project information.</li>
+      </ol>
+    </details>
+    <button id="reset">Reload published data</button>
+    <div id="save">
+      <span role="status" id="notice"></span>
+      <button id="preview-draft">Preview</button>
+      <button id="copy-data" class="pill">Copy JSON</button>
+      <button id="download">Download JSON</button>
+      <a href="https://github.com/subhaan077/subhaan077.github.io/edit/main/portfolio.json" target="_blank" rel="noopener">Edit on GitHub ↗</a>
+    </div>
+    <textarea hidden aria-label="JSON to copy" rows="6" id="manual" readonly></textarea>
+  </div>
+  <p id="loading">Loading portfolio…</p>
+</main>
+</body>
+</html>
