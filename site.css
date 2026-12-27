@@ -31,3 +31,45 @@ dialog::backdrop{background:#021514cf}#preview{display:block;object-fit:contain;
 .bar{font-size:.88rem;gap:4px}.bar button{padding:5px 9px}body:has(dialog[open]){overflow:hidden}
 details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600}.notes p{max-width:72ch;margin-top:14px}
 @media(max-width:690px){.projects{grid-template-columns:1fr}header{padding:14px 0;gap:6px}nav{width:100%;justify-content:space-between;font-size:.86rem}#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gallery span{font-size:.8rem;padding:8px}.intro{padding:42px 0}.bar{font-size:.78rem}select{min-width:100px}}
+section{scroll-margin-top:10px}
+.hero,.split,.walk{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:clamp(25px,5vw,70px)}
+.hero h1{font-size:clamp(2.45rem,6.6vw,5.25rem)}
+.hero p:not(.label),.split p:not(.label),.walk p,.story p{color:var(--muted);max-width:62ch}
+.hero .actions,.split .actions,.story .actions{margin-top:25px}
+.specimen{background:#133e36;color:#defbf1;border-radius:22px;padding:clamp(22px,3vw,42px);font-size:1rem}
+.specimen span{font:600 .79rem ui-monospace,monospace;letter-spacing:.09em}
+.specimen strong{display:block;letter-spacing:-.05em;color:#88efd0;font-size:clamp(2rem,4vw,3.6rem);margin-top:17px;line-height:1.22}
+.specimen div{display:flex;justify-content:space-between;border-top:1px solid #47746a;margin-top:17px;padding-top:12px;gap:8px;flex-wrap:wrap}
+.split h2,.story h2{margin:14px 0 18px}
+.split h3,.walk h3{font-size:1.45rem;letter-spacing:-.03em;margin:18px 0 8px}
+.split p+a{display:inline-block;margin-top:18px}
+#lab{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#sample{font-size:1.5rem;padding:20px;border-radius:8px;text-align:center}
+#lab .bar{margin:15px 0;gap:12px}
+input[type=color]{width:100%;min-width:56px;height:44px;background:none;border:1px solid var(--line);cursor:pointer}
+output{font-size:.9rem;font-weight:600}
+#more{margin-top:22px}
+.story h1{font-size:clamp(2.7rem,6vw,5.5rem)}
+video{width:100%;aspect-ratio:1;display:block;border-radius:16px;background:#101b1a}
+.walk{align-items:start;grid-template-columns:1fr 1fr}
+.walk h2{margin-top:0}
+.walk li{padding:0 0 12px 6px}
+.walk li::marker{color:var(--accent);font-weight:700}
+.flow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0}
+.flow span{padding:12px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:25px 0}
+.shots img{width:100%;display:block;border-radius:10px}
+.shots a{font-size:.86rem}
+@media(max-width:760px){
+  .hero,.split,.walk{grid-template-columns:1fr}
+  .hero .specimen{display:none}
+  .shots{grid-template-columns:repeat(2,1fr)}
+  .flow{flex-direction:column;align-items:stretch;text-align:center}
+  .flow b{transform:rotate(90deg)}
+  .actions{gap:14px}
+  .intro{padding:35px 0}
+  #filters{gap:10px}
+  select{padding:7px;min-width:82px}
+  .hero h1{font-size:clamp(2.3rem,10vw,3.8rem)}
+}
+@media(max-width:370px){nav{gap:5px}.actions{font-size:.85rem}.bar button{padding:5px}}

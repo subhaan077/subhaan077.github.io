@@ -3,46 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Subhaan — Web &amp; Android developer</title>
-  <meta name="description" content="Explore Cutie’s Craft, a crochet storefront, and Hisaab, an offline Android ledger. Browse real screens and read the engineering decisions behind both projects.">
+  <title>Subhaan — Full-stack web and Android developer in Pakistan</title>
+  <meta name="description" content="Explore two product case studies, watch a shared bill and a guest cart in action, and try an open-source TypeScript contrast checker.">
+  <link rel="canonical" href="https://subhaan077.github.io/">
+  <meta property="og:title" content="Subhaan — Full-stack web and Android developer in Pakistan">
+  <meta property="og:description" content="Explore two product case studies, watch a shared bill and a guest cart in action, and try an open-source TypeScript contrast checker.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://subhaan077.github.io/">
+  <meta property="og:image" content="https://subhaan077.github.io/assets/khata-desktop-dark-payments.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
   <script type="module" src="site.js"></script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to projects</a>
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <a href="./" class="wordmark"><img src="mark.svg" width="36" height="36" alt="">Subhaan</a>
-  <nav aria-label="Main"><a href="#work">Projects</a><a href="#screens">Screens</a><a href="https://github.com/subhaan077">GitHub ↗</a>
+  <nav aria-label="Main"><a href="./#work">Work</a><a href="./#contrast">Code</a><a href="./#about">About</a><a href="./#screens">Gallery</a>
     <button type="button" id="mode" hidden aria-label="Switch theme">◐</button>
   </nav>
 </header>
-<main>
-  <section class="intro">
-    <p class="label">Full-stack developer &nbsp; / &nbsp; Web + Android</p>
-    <h1>Making everyday<br>tasks <em>simpler.</em></h1>
-    <p>I’m Subhaan. I build software for the people who use it every day, from a crochet studio taking custom orders to roommates splitting their monthly bills.</p>
+<main id="main">
+  <section class="intro hero">
+    <div>
+      <p class="label">Web &amp; Android developer · Pakistan</p>
+      <h1>Hi, I’m <em>Subhaan.</em></h1>
+      <p>I build full-stack web apps and offline Android tools. My projects help a crochet studio take orders and roommates settle shared bills.</p>
+      <div class="actions"><a href="#work">View my work ↓</a><a href="https://github.com/subhaan077">GitHub ↗</a></div>
+    </div>
+    <div class="specimen" aria-hidden="true">
+      <span>HISAAB &nbsp; / &nbsp; HOSTEL DINNER</span>
+      <strong>Rs. 1,700</strong>Still owed to Ali
+      <div>Ahmed → Ali <b>Rs. 700</b></div>
+      <div>Hassan → Ali <b>Rs. 1,000</b></div>
+    </div>
   </section>
   <section id="work" aria-labelledby="projects">
     <h2 id="projects">Selected work</h2>
     <div class="projects">
       <article>
-        <a class="cover shop" href="https://cutiescraft-next.vercel.app" aria-label="Visit the Cutie’s Craft store"><img src="assets/craft-desktop-home.jpg" alt="Cutie’s Craft homepage with handmade crochet" width="1425" height="866"></a>
+        <a class="cover shop" href="craft.html" aria-label="Read the Cutie’s Craft case study"><img src="assets/craft-desktop-home.jpg" alt="Cutie’s Craft homepage with handmade crochet" width="1425" height="866"></a>
         <p class="label">01 &nbsp; / &nbsp; Web · E-commerce</p>
         <h3>Cutie’s Craft</h3>
         <p>A crochet storefront for a studio in Quetta. Shoppers can build a gift box or send a custom request, and the team manages its catalog in a separate dashboard.</p>
         <p class="stack">Next.js · TypeScript · Supabase · Clerk</p>
-        <div class="actions"><a href="https://cutiescraft-next.vercel.app">Visit shop ↗</a><a href="https://github.com/subhaan077/cuties-craft">Case study ↗</a></div>
+        <div class="actions"><a href="https://cutiescraft-next.vercel.app">Visit shop ↗</a><a href="craft.html">Case study →</a></div>
       </article>
       <article>
-        <a class="cover app" href="https://github.com/subhaan077/hisaab" aria-label="Explore Hisaab"><img src="assets/khata-phone-dark-home.jpg" alt="Hisaab balance in dark mode" width="390" height="844"><img src="assets/khata-phone-light-payments.jpg" alt="Hisaab partial payments in light mode" width="390" height="844"></a>
+        <a class="cover app" href="hisaab.html" aria-label="Explore Hisaab"><img src="assets/khata-phone-dark-home.jpg" alt="Hisaab balance in dark mode" width="390" height="844"><img src="assets/khata-phone-light-payments.jpg" alt="Hisaab payments in light mode" width="390" height="844"></a>
         <p class="label">02 &nbsp; / &nbsp; Android · Offline</p>
         <h3>Hisaab</h3>
         <p>A shared ledger for roommates. Split a dinner, record instalments and carry unpaid balances into the next month. Available in English, Roman Urdu and Urdu.</p>
         <p class="stack">React · TypeScript · Java · Android WebView</p>
-        <div class="actions"><a href="https://github.com/subhaan077/hisaab/releases/latest/download/Hisaab.apk">Get APK ↓</a><a href="https://github.com/subhaan077/hisaab">Case study ↗</a></div>
+        <div class="actions"><a href="https://github.com/subhaan077/hisaab/releases/latest/download/Hisaab.apk">Android APK ↓</a><a href="hisaab.html">Case study →</a></div>
       </article>
+    </div>
+  </section>
+
+  <section id="contrast" class="split">
+    <div>
+      <p class="label">Open source &nbsp; / &nbsp; TypeScript</p>
+      <h2>Contrast Pair</h2>
+      <p>Does grey text on white pass? A ratio of 4.478 looks like 4.5 when rounded. I built this checker to compare the full value before formatting the result.</p>
+      <div class="actions"><a href="https://github.com/subhaan077/contrast-pair">View source ↗</a><a href="https://github.com/subhaan077/contrast-pair/blob/main/index.test.mjs">Read tests ↗</a></div>
+    </div>
+    <div id="lab" hidden>
+      <div id="sample">The quick brown fox</div>
+      <div class="bar">
+        <label>Text <input id="ink" type="color" value="#777777"></label>
+        <label>Background <input id="paper" type="color" value="#ffffff"></label>
+        <button id="example">Try dark green</button>
+      </div>
+      <output id="score" for="ink paper" aria-live="polite"></output>
+    </div>
+  </section>
+  <section id="about" class="split">
+    <div><p class="label">About me</p><h2>How I work</h2>
+      <p>I’m a developer based in Pakistan. I start with questions people ask while using a product. What will delivery cost? Who owes me money? Can I still see my records without a connection?</p>
+    </div>
+    <div>
+      <h3>Web</h3><p>I use React and Next.js for customer and staff interfaces, Clerk for identity and Supabase for relational data.</p>
+      <h3>Android</h3><p>I pair TypeScript with a Java WebView shell for offline use. I test cases like partial repayments and month-end transfers.</p>
+      <a href="https://github.com/subhaan077">Find me on GitHub ↗</a>
     </div>
   </section>
   <section id="screens" aria-labelledby="gallery-title">
@@ -57,18 +101,14 @@
       <a href="https://github.com/subhaan077/cuties-craft/blob/main/GALLERY.md">Cutie’s Craft gallery ↗</a>
       <a href="https://github.com/subhaan077/hisaab/blob/main/GALLERY.md">Hisaab gallery ↗</a>
     </div>
+    <button id="more" hidden aria-controls="gallery">Show all</button>
     <dialog aria-labelledby="caption">
       <div class="bar"><strong id="caption"></strong><button id="close" aria-label="Close preview">✕</button></div>
       <img id="preview" alt="">
       <div class="bar"><button id="prev">← Previous</button><span id="position" aria-live="polite"></span><button id="next">Next →</button></div>
     </dialog>
   </section>
-  <section class="notes">
-    <h2>Behind the screens</h2>
-    <details><summary>How does Hisaab keep a carried balance separate?</summary><p>When Ali pays Rs. 3,000 for three people, two friends owe him Rs. 1,000 each. If one pays Rs. 300, the remaining Rs. 1,700 moves to the next ledger as its opening balance. New spending stays at zero. The old ledger is locked so the same balance cannot be settled twice.</p></details>
-    <details><summary>Why does the store wait to ask for sign-in?</summary><p>Customers can browse and check delivery charges before creating an account. For example, the gallery shows a Rs. 200 bookmark and Rs. 250 delivery. Sign-in comes at checkout so the order can be linked to the customer’s history.</p></details>
-  </section>
 </main>
-<footer><span>Subhaan · @subhaan077</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="https://github.com/subhaan077">GitHub ↗</a></footer>
+<footer><span>Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="https://github.com/subhaan077">GitHub ↗</a></footer>
 </body>
 </html>

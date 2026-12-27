@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cutie’s Craft — Case study by Subhaan</title>
+  <meta name="description" content="How a crochet studio in Quetta lets guests check delivery costs and build custom orders before signing in.">
+  <link rel="canonical" href="https://subhaan077.github.io/craft.html">
+  <meta property="og:title" content="Cutie’s Craft — Case study by Subhaan">
+  <meta property="og:description" content="How a crochet studio in Quetta lets guests check delivery costs and build custom orders before signing in.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://subhaan077.github.io/craft.html">
+  <meta property="og:image" content="https://subhaan077.github.io/assets/craft-desktop-home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="./" class="wordmark"><img src="mark.svg" width="36" height="36" alt="">Subhaan</a>
+  <nav aria-label="Main"><a href="./#work">Work</a><a href="./#contrast">Code</a><a href="./#about">About</a><a href="./#screens">Gallery</a>
+    <button type="button" id="mode" hidden aria-label="Switch theme">◐</button>
+  </nav>
+</header>
+<main id="main">
+  <section class="intro story">
+    <p class="label">Web · E-commerce · Quetta</p>
+    <h1>Cutie’s Craft</h1>
+    <p>A bookmark costs Rs. 200, but delivery costs more than the item. A shopper should see the full price before creating an account.</p>
+    <div class="actions"><a href="https://cutiescraft-next.vercel.app">Visit the shop ↗</a><a href="#demo">Watch 30s demo ↓</a><a href="./#work">All projects</a></div>
+  </section>
+  <section id="demo" class="walk">
+    <video controls playsinline preload="metadata" aria-label="Cutie’s Craft silent screen walkthrough" aria-describedby="transcript" src="craft.mp4"></video>
+    <div>
+      <h2>A guest purchase</h2>
+      <p>Silent walkthrough · Five screen captures</p>
+      <ol id="transcript">
+        <li><strong>A handmade gift</strong><br>Start with a small crochet studio in Quetta.</li>
+        <li><strong>Browse the collection</strong><br>Explore handmade pieces before signing in.</li>
+        <li><strong>Choose a bookmark</strong><br>The floral bookmark costs Rs. 200.</li>
+        <li><strong>Check the options</strong><br>Review the piece before adding it to the cart.</li>
+        <li><strong>See the full price</strong><br>Rs. 250 delivery brings the total to Rs. 450.</li>
+      </ol>
+      <a href="craft.mp4">Open video file ↗</a>
+    </div>
+  </section>
+  <section class="story">
+    <p class="label">Architecture</p>
+    <h2>Two routes into one catalog</h2>
+    <p>I built a Next.js storefront and a separate dashboard for the studio. Visitors can browse and fill a cart as guests. At checkout, Clerk identifies the customer so an order can appear in the right account. Staff operations go through server-side permission checks.</p>
+    <div class="flow"><span>Shop or dashboard</span><b aria-hidden="true">→</b><span>Next.js server</span><b aria-hidden="true">→</b><span>Clerk identity checks</span><b aria-hidden="true">→</b><span>Supabase · PostgreSQL</span></div>
+    <div class="split">
+      <div><h2>When prices change</h2><p>The dashboard lets staff change price and availability. The important distinction is between a product in the current catalog and an order the customer already placed. The guest cart is where shoppers check the subtotal and delivery before committing.</p></div>
+      <div><h2>What I checked</h2><p>I followed a guest from the collection to the product and cart, checking the Rs. 200 subtotal plus Rs. 250 delivery. The walkthrough stops at the sign-in prompt. The public dashboard example uses an earlier demo catalog.</p><a href="https://github.com/subhaan077/cuties-craft#how-it-fits-together">See the system diagram ↗</a></div>
+    </div>
+  </section>
+  <section>
+    <h2>Five key screens</h2>
+    <div class="shots">
+      <a href="assets/craft-phone-home.jpg"><img src="assets/craft-phone-home.jpg" loading="lazy" alt="">A handmade gift</a>
+      <a href="assets/craft-phone-shop.jpg"><img src="assets/craft-phone-shop.jpg" loading="lazy" alt="">Browse the collection</a>
+      <a href="assets/craft-phone-product.jpg"><img src="assets/craft-phone-product.jpg" loading="lazy" alt="">Choose a bookmark</a>
+      <a href="assets/craft-phone-detail.jpg"><img src="assets/craft-phone-detail.jpg" loading="lazy" alt="">Check the options</a>
+      <a href="assets/craft-phone-cart.jpg"><img src="assets/craft-phone-cart.jpg" loading="lazy" alt="">See the full price</a>
+    </div>
+    <div class="actions"><a href="./?project=craft#screens">Explore the gallery →</a><a href="hisaab.html">Next project · Hisaab →</a></div>
+  </section>
+</main>
+<footer><span>Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="https://github.com/subhaan077">GitHub ↗</a></footer>
+</body>
+</html>
