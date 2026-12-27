@@ -1,5 +1,4 @@
 import { readPortfolio, validate } from './content.mjs'
-import { contrast } from './contrast.mjs'
 import { screens, wrapIndex } from './gallery.mjs'
 
 const byId = id => document.getElementById(id)
@@ -120,11 +119,6 @@ function openMovie(project) {
 }
 
 function visual(p) {
-  if (p.id === 'contrast') {
-    const container = element('div', '', 'visual checker')
-    container.append(byId('checker').content.cloneNode(true))
-    return container
-  }
   const kind = p.secondImage ? 'phones' : p.id === 'craft' ? 'store' : 'single'
   const cover = link(p.study || p.link, '', 'visual ' + kind)
   cover.setAttribute('aria-label', 'Explore ' + p.title)
@@ -203,7 +197,6 @@ function setupWork({projects,skills}) {
     const p = projects[index]
     select.value = p.id
     stage.replaceChildren(projectPanel(p,index))
-    if (p.id === 'contrast') setupLab()
     byId('work-count').textContent = [index+1, projects.length].map(n => String(n).padStart(2,'0')).join(' / ')
     byId('project-status').textContent = p.title + ', project ' + (index+1) + ' of ' + projects.length
     section.hidden = true
@@ -217,14 +210,13 @@ function setupWork({projects,skills}) {
   }
   function sync(initial = false) {
     const hash = location.hash
-    const fromUrl = new URLSearchParams(location.search).get('project')
-    const choice = hash === '#contrast' ? 'contrast' : fromUrl
+    const choice = new URLSearchParams(location.search).get('project')
     if (initial || (choice && select.value !== choice)) display(choice)
     if (hash === '#screens' && ['craft','khata'].includes(select.value)) {
       gallery()
       byId('gallery-title').focus({preventScroll:true})
       section.scrollIntoView({behavior:initial ? 'instant':'auto'})
-    } else if (hash === '#contrast' || (initial && hash === '#work')) {
+    } else if (initial && hash === '#work') {
       byId('work').scrollIntoView({behavior:'instant'})
     } else if (initial && ['#skills','#about','#contact'].includes(hash)) {
       byId(hash.slice(1)).scrollIntoView({behavior:'instant'})
@@ -244,25 +236,6 @@ function setupWork({projects,skills}) {
   addEventListener('pageshow', e => { if (e.persisted) sync(true) })
   sync(true)
 }
-function setupLab() {
-  const ink = byId('ink')
-  const paper = byId('paper')
-  function update() {
-    const { ratio, normalAA, largeAA } = contrast(ink.value, paper.value)
-    byId('sample').style.color = ink.value
-    byId('sample').style.backgroundColor = paper.value
-    byId('score').textContent = `${ratio.toFixed(3)}∶1 · AA normal ${normalAA ? 'pass' : 'fail'} · AA large ${largeAA ? 'pass' : 'fail'}`
-  }
-  byId('example').onclick = () => {
-    ink.value = '#086b58'
-    paper.value = '#ffffff'
-    update()
-  }
-  ink.oninput = paper.oninput = update
-  update()
-  byId('lab').hidden = false
-}
-
 
 function setupGallery() {
   const gallery = byId('gallery')

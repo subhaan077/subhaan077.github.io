@@ -2,7 +2,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { validate } from './content.mjs'
-import { contrast } from './contrast.mjs'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
 for (const page of ['index.html', 'craft.html', 'hisaab.html','editor.html']) {
@@ -21,18 +20,26 @@ for (const page of ['index.html', 'craft.html', 'hisaab.html','editor.html']) {
   })
 }
 
-test('text palettes meet AA and the demonstration crosses the boundary', () => {
+test('light and dark text palettes meet AA', () => {
+  function luminance(hex) {
+    return [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => {
+      const channel = parseInt(hex.slice(1+2*i, 3+2*i), 16) / 255
+      const linear = channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+      return sum + weight * linear
+    }, 0)
+  }
   const css = read('site.css')
   const themes = [...css.matchAll(/:root[^{]*\{([^}]+)\}/g)]
   assert.equal(themes.length, 2)
   for (const [, properties] of themes) {
     const colors = Object.fromEntries([...properties.matchAll(/--(\w+):(#[a-f0-9]+)/gi)].map(([, k, v]) => [k, v]))
     for (const fg of ['ink', 'accent', 'muted']) {
-      for (const bg of ['bg', 'panel']) assert.ok(contrast(colors[fg], colors[bg]).normalAA)
+      for (const bg of ['bg', 'panel']) {
+        const a = luminance(colors[fg]), b = luminance(colors[bg])
+        assert.ok((Math.max(a,b) + .05) / (Math.min(a,b) + .05) >= 4.5, fg + ' on ' + bg)
+      }
     }
   }
-  assert.equal(contrast('#777', '#fff').normalAA, false)
-  assert.equal(contrast('#086b58', '#fff').normalAA, true)
 })
 
 const source = () => JSON.parse(read('portfolio.json'))

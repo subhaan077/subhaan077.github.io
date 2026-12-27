@@ -41,7 +41,6 @@ function render(key, active) {
     const body = document.createElement('div')
     body.className = 'fields'
     for (const [field,name] of fields[key]) {
-      if (item.id === 'contrast' && ['image','secondImage'].includes(field)) continue
       const label = document.createElement('label')
       label.textContent = name
       const long = field === 'description'
