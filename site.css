@@ -28,7 +28,7 @@ h2{font-size:clamp(42px,6.4vw,106px)}
 h3{font-size:clamp(34px,4.6vw,74px)}
 h2 span,.role span{color:var(--hot)}
 .wrap{width:min(100% - var(--gap)*2,1520px);margin-inline:auto}
-.eyebrow,.picker label,.jump,.stack,.under span{font:400 clamp(13px,1.12vw,18px)/1.5 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.eyebrow,.picker label,.jump,.stack{font:400 clamp(13px,1.12vw,18px)/1.5 var(--mono);letter-spacing:.045em;text-transform:uppercase}
 .eyebrow{margin-bottom:22px}
 .skip,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{z-index:30;width:auto;height:auto;clip-path:none;background:var(--bg);padding:12px}
@@ -72,7 +72,11 @@ a,button,.jump b,.visual img{transition:background-color .22s,color .22s,transfo
 .curve:before{height:100%;background:var(--hot)}
 .work-head{display:flex;align-items:end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--rule);padding-bottom:28px}
 .work-head .eyebrow{margin-bottom:25px}
-.picker{width:28%;min-width:243px;position:relative}
+.browse{display:flex;align-items:end;gap:10px;width:35%;min-width:350px}
+.browse button{flex:none;display:grid;place-items:center;padding:0;width:54px;height:54px;border-radius:50%;font:400 28px/1 Arial,sans-serif}
+.browse button:hover,.browse button:focus-visible{background:var(--hot);border-color:var(--hot);color:#161614}
+.picker{flex:1;min-width:0;position:relative}
+#work-count{float:right;color:#f8f5ee}
 .picker label{display:block;color:#c7c5bd;font-size:14px;margin-bottom:12px}
 select{background:#242421;border-color:#676760;color:#faf8f1;padding:12px 16px}
 .picker select{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(18px,1.5vw,24px);padding:16px 50px 16px 22px;appearance:none;font-weight:500;border-radius:13px}
@@ -95,7 +99,7 @@ select{background:#242421;border-color:#676760;color:#faf8f1;padding:12px 16px}
 .watch b{display:grid;place-items:center;width:30px;height:30px;font-size:13px;padding-left:2px;color:#161614;background:var(--hot);border-radius:50%}
 .under{grid-column:1/-1}
 .under a{padding-block:10px}
-.under span{margin-left:auto}
+
 #fallback{margin-top:25px}
 #fallback a,.bio p a,dialog a,.story p a,.walk a,.story .split a{text-decoration:underline}
 .checker{background:#d6c8fe;padding:6%;color:#191918}
@@ -131,6 +135,11 @@ dialog .bar{gap:8px}
 .list>*:first-child{padding-top:0}
 .list span{color:var(--muted);font-size:.95em}
 .bio p:not(.eyebrow){font-size:clamp(20px,2.15vw,36px);line-height:1.35;letter-spacing:-.033em}
+.experience{margin:34px 0 0}
+.experience div{display:grid;grid-template-columns:26% 1fr;gap:14px;border-top:1px solid var(--rule);padding:18px 0}
+.experience dt{font-weight:700}
+.experience dd{margin:0;color:var(--muted)}
+.availability{margin-top:20px;font-size:clamp(18px,1.9vw,30px);letter-spacing:-.02em}
 .bio p+p{margin-top:18px;color:var(--muted)}
 #contact{padding:clamp(58px,7vw,118px) 0}
 #contact h2{font-size:clamp(56px,12vw,184px)}
@@ -193,7 +202,9 @@ footer{padding-block:32px;gap:16px;font-size:16px}
   .mast nav.open{display:flex}
   .mast nav a{padding:12px 18px}
   .work-head{align-items:stretch;flex-direction:column;gap:22px}
-  .picker{width:100%;min-width:0}
+  .browse{width:100%;min-width:0;gap:8px}
+  .browse button{height:48px;width:48px}
+  .picker{min-width:0}
   .picker select{padding:13px 44px 13px 16px}
   .picker:after{bottom:1.35em}
   #stage article,.bio,.case .split,.case .walk{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -238,6 +249,12 @@ footer{padding-block:32px;gap:16px;font-size:16px}
   .portrait img{height:54%}
 }
 @media(max-width:490px){
+  .browse{gap:6px}
+  .browse button{height:44px;width:44px}
+  .picker label{font-size:clamp(11px,3.5vw,14px);letter-spacing:.01em}
+  .picker select{font-size:16px;padding:12px 30px 12px 10px}
+  .picker:after{right:.8em;bottom:1.17em;width:8px;height:8px}
+  .experience div{grid-template-columns:1fr;gap:4px;font-size:17px}
   .visual{aspect-ratio:1.21}
   .phones img{width:33%}
   .checker{aspect-ratio:auto}
@@ -292,3 +309,7 @@ footer{padding-block:32px;gap:16px;font-size:16px}
 @media(max-width:520px){.draft{font-size:13px;max-width:95px;line-height:1.25;padding:7px 10px}}
 #stage article{min-width:0}
 .list>*,.under,.picker,.visual{overflow-wrap:anywhere}
+[data-project=common-hour] .visual{background:#e4eaff}
+@media(min-width:761px) and (max-width:965px){
+  .experience div{grid-template-columns:1fr;gap:6px}
+}

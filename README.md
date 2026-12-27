@@ -1,13 +1,14 @@
-# Subhaan’s portfolio
+# Abdul Subhaan’s portfolio
 
 [Live portfolio](https://subhaan077.github.io/) · [Portfolio editor](https://subhaan077.github.io/editor.html) · [GitHub](https://github.com/subhaan077)
 
 ![Subhaan, full-stack developer](images/card.jpg)
 
-I build web and Android software in Pakistan. Choose a project to see one case study or interactive demo at a time.
+I build web and Android software in Pakistan. Use the dropdown or previous and next buttons to browse projects. Each selection has a link you can share.
 
 - [Cutie’s Craft](https://subhaan077.github.io/craft.html) follows a customer building a crochet gift box and checking delivery costs.
 - [Hisaab](https://subhaan077.github.io/hisaab.html) shows how roommates can split expenses, record a partial payment and carry an unpaid balance forward.
+- [Common Hour](https://subhaan077.github.io/common-hour/) finds a meeting time across time zones. Try the local demo or run the [Node.js and SQLite version](https://github.com/subhaan077/common-hour) for shared polls.
 - [Contrast Pair](https://subhaan077.github.io/?project=contrast#work) tests a pair of colours against WCAG thresholds before rounding the displayed ratio. [JavaScript source](https://github.com/subhaan077/contrast-pair)
 
 The two case studies include silent videos with written walkthroughs. The gallery contains 91 phone and desktop screenshots, including light and dark Hisaab views. Use a swipe or arrow keys to move through a preview and Escape to close it.

@@ -26,6 +26,18 @@
       "video": "hisaab.mp4"
     },
     {
+      "id": "common-hour",
+      "title": "Common Hour",
+      "category": "Scheduling",
+      "description": "Pick a meeting time across time zones. Edit a vote without counting it twice. The browser demo uses sample votes, and the Node.js version supports shared polls.",
+      "stack": "JavaScript, Node.js, SQLite",
+      "image": "images/common-hour.svg",
+      "button": "Try demo",
+      "link": "https://subhaan077.github.io/common-hour/",
+      "secondary": "View code",
+      "secondaryLink": "https://github.com/subhaan077/common-hour"
+    },
+    {
       "id": "contrast",
       "title": "Contrast Pair",
       "category": "Open source",
@@ -44,8 +56,13 @@
       "link": "craft.html"
     },
     {
+      "title": "Backend & APIs",
+      "tools": "Node.js, HTTP, SQLite",
+      "link": "https://github.com/subhaan077/common-hour/blob/main/server.js"
+    },
+    {
       "title": "Data & accounts",
-      "tools": "Supabase, PostgreSQL, Clerk",
+      "tools": "Supabase, PostgreSQL, Clerk, Resend",
       "link": "craft.html"
     },
     {
@@ -55,8 +72,8 @@
     },
     {
       "title": "Testing & deployment",
-      "tools": "Node.js, GitHub Actions, Vercel",
-      "link": "https://github.com/subhaan077/contrast-pair/actions"
+      "tools": "Git, GitHub Actions, Vercel",
+      "link": "https://github.com/subhaan077/common-hour/actions"
     }
   ]
 }

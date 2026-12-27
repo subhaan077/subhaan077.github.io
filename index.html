@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Subhaan — Full-stack web and Android developer in Pakistan</title>
-  <meta name="description" content="Explore two product case studies, watch a shared bill and a guest cart in action, and try an open-source JavaScript contrast checker.">
+  <title>Abdul Subhaan — Full-stack web and Android developer in Pakistan</title>
+  <meta name="description" content="Abdul Subhaan builds web and Android apps in Quetta, Pakistan. Explore a live store, an offline ledger and two public JavaScript projects.">
   <link rel="canonical" href="https://subhaan077.github.io/">
-  <meta property="og:title" content="Subhaan — Full-stack web and Android developer in Pakistan">
-  <meta property="og:description" content="Explore two product case studies, watch a shared bill and a guest cart in action, and try an open-source JavaScript contrast checker.">
+  <meta property="og:title" content="Abdul Subhaan — Full-stack web and Android developer in Pakistan">
+  <meta property="og:description" content="Abdul Subhaan builds web and Android apps in Quetta, Pakistan. Explore a live store, an offline ledger and two public JavaScript projects.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://subhaan077.github.io/">
   <meta property="og:image" content="https://subhaan077.github.io/images/card.jpg">
@@ -36,7 +36,7 @@
       <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden><span></span></button>
     </div>
   </header>
-    <h1><span class="sr">Subhaan</span><svg viewBox="0 0 1014 271" preserveAspectRatio="none" aria-hidden="true">
+    <h1><span class="sr">Abdul Subhaan</span><svg viewBox="0 0 1014 271" preserveAspectRatio="none" aria-hidden="true">
       <text x="0" y="264" style="--i:0">S</text>
       <text x="138" y="264" style="--i:1">U</text>
       <text x="280" y="264" style="--i:2">B</text>
@@ -45,14 +45,14 @@
       <text x="719" y="264" style="--i:5">A</text>
       <text x="865" y="264" style="--i:6">N</text>
     </svg></h1>
-    <div class="portrait"><img src="images/portrait.webp" width="1254" height="1254" fetchpriority="high" alt="Subhaan"></div>
+    <div class="portrait"><img src="images/portrait.webp" width="1254" height="1254" fetchpriority="high" alt="Abdul Subhaan"></div>
     <div class="role">
       <p>Full-stack<br> developer<span>.</span></p>
       <p class="eyebrow">Web &nbsp;/&nbsp; Android</p>
     </div>
     <p class="summary">I build online stores,<br> offline Android apps<br> and open-source tools.</p>
-    <p class="location eyebrow">Based in Pakistan</p>
-    <div class="mobile-copy"><p class="eyebrow">Full-stack developer</p><p>Web &amp; Android &nbsp;/&nbsp; Pakistan</p></div>
+    <p class="location eyebrow"><a href="#contact">Available for work ↗</a></p>
+    <div class="mobile-copy"><p class="eyebrow">Full-stack developer</p><p>Web &amp; Android &nbsp;·&nbsp; <a href="#contact">Available for work</a></p></div>
     <a class="jump" href="#work">
       <span>Scroll down</span><span>Explore projects</span>
       <b><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 1v36M3 20l17 17 17-17"/></svg></b>
@@ -63,14 +63,18 @@
     <div class="wrap">
       <div class="work-head">
         <div><p class="eyebrow">Projects</p><h2 id="work-title">Selected work<span>.</span></h2></div>
-        <div class="picker" hidden>
-          <label for="project">Choose project</label>
-          <select id="project"></select>
+        <div class="browse" hidden>
+          <div class="picker">
+            <label for="project">Choose project <span id="work-count" aria-hidden="true"></span></label>
+            <select id="project"></select>
+          </div>
+          <button id="work-prev" aria-controls="stage" aria-label="Previous project" title="Previous project">←</button>
+          <button id="work-next" aria-controls="stage" aria-label="Next project" title="Next project">→</button>
         </div>
       </div>
       <p class="sr" role="status" id="project-status"></p>
       <div id="stage"><span id="contrast"></span></div>
-      <p id="fallback">Explore <a href="craft.html">Cutie’s Craft</a>, <a href="hisaab.html">Hisaab</a> and <a href="https://github.com/subhaan077/contrast-pair">Contrast Pair</a>.</p>
+      <p id="fallback">Explore <a href="craft.html">Cutie’s Craft</a>, <a href="hisaab.html">Hisaab</a>, <a href="https://subhaan077.github.io/common-hour/">Common Hour</a> and <a href="https://github.com/subhaan077/contrast-pair">Contrast Pair</a>.</p>
       <template id="checker"><div id="lab" hidden>
               <div id="sample">The quick brown fox</div>
               <div class="bar">
@@ -100,16 +104,22 @@
     <div class="list" id="skills-list"><p>Web development, Android and testing.</p></div>
   </section>
   <section id="about" class="wrap bio">
-    <div><p class="eyebrow">Based in Pakistan</p><h2>About me<span>.</span></h2></div>
+    <div><p class="eyebrow">Quetta, Pakistan</p><h2>About me<span>.</span></h2></div>
     <div>
-      <p>I’m Subhaan, a full-stack developer. I like building software around the small decisions people make every day.</p>
-      <p>Can I see delivery costs before I sign up? What if I can only pay half my share of dinner? Those questions shaped <a href="craft.html">Cutie’s Craft</a> and <a href="hisaab.html">Hisaab</a>.</p>
+      <p>I’m Abdul Subhaan. I built <a href="craft.html">Cutie’s Craft</a> for a crochet studio in Quetta. A customer buying a Rs. 200 bookmark could spend more on delivery than on the gift. So I made the full cost visible before sign-in.</p>
+      <p>With <a href="hisaab.html">Hisaab</a>, I wanted roommates to be able to answer a simple question offline. If I paid half my share last week, what do I owe today?</p>
+      <dl class="experience">
+        <div><dt>Education</dt><dd>BS Computer Science at BUITEMS, Quetta<br>Expected graduation in 2028</dd></div>
+        <div><dt>Leadership</dt><dd>Class representative for two years. I coordinated announcements between faculty and students.</dd></div>
+        <div><dt>Training</dt><dd>Top Performer Award, NCEAC–HEC Generative AI training, 2025</dd></div>
+      </dl>
     </div>
   </section>
   <section id="contact">
     <div class="wrap">
       <p class="eyebrow">Get in touch</p>
       <h2>Let’s talk<span>.</span></h2>
+      <p class="availability">Open to full-time roles, contract work, freelance projects and internships.</p>
       <div class="contact-links">
         <a href="mailto:subhaanabdul28@gmail.com">subhaanabdul28@gmail.com ↗</a>
         <button id="copy" hidden aria-live="polite">Copy email</button>
@@ -119,7 +129,7 @@
     </div>
   </section>
 </main>
-<footer class="wrap"><span>Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="#main">Back to top ↑</a></footer>
+<footer class="wrap"><span>Abdul Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="#main">Back to top ↑</a></footer>
 <dialog id="viewer" aria-labelledby="caption">
   <div class="bar"><strong id="caption"></strong><button class="close" aria-label="Close preview">×</button></div>
   <img id="preview" alt="">

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hisaab — Case study by Subhaan</title>
+  <title>Hisaab — Case study by Abdul Subhaan</title>
   <meta name="description" content="How an offline Android ledger keeps partial payments and opening balances separate for roommates.">
   <link rel="canonical" href="https://subhaan077.github.io/hisaab.html">
-  <meta property="og:title" content="Hisaab — Case study by Subhaan">
+  <meta property="og:title" content="Hisaab — Case study by Abdul Subhaan">
   <meta property="og:description" content="How an offline Android ledger keeps partial payments and opening balances separate for roommates.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://subhaan077.github.io/hisaab.html">
@@ -35,7 +35,7 @@
   </header>
 <main class="wrap" id="main">
   <section class="intro story">
-    <p class="label">Android · Offline ledger · v2.2.0</p>
+    <p class="label">Android · Offline ledger · v2.2.1</p>
     <h1>Hisaab</h1>
     <p>A friend pays part of a bill. The next month begins. How much is still owed, and how much did the group actually spend this month?</p>
     <div class="actions"><a href="https://github.com/subhaan077/hisaab/releases/latest/download/Hisaab.apk">Download Android APK ↓</a><a href="#demo">Watch 30s demo ↓</a><a href="./?project=khata#work">All projects</a></div>
@@ -44,7 +44,7 @@
     <video controls playsinline preload="metadata" aria-label="Hisaab silent screen walkthrough" aria-describedby="transcript" src="hisaab.mp4"></video>
     <div>
       <h2>Splitting dinner</h2>
-      <p>Silent walkthrough · Five screen captures with sample data</p>
+      <p>Silent walkthrough · Five v2.2.0 captures with sample data</p>
       <ol id="transcript">
         <li><strong>One dinner, three friends</strong><br>Ali paid Rs. 3,000. Each share is Rs. 1,000.</li>
         <li><strong>Who still owes Ali?</strong><br>Ahmed paid Rs. 300. Hassan still owes Rs. 1,000.</li>
@@ -61,8 +61,8 @@
     <p>I built the ledger interface in React and JavaScript and packaged it in a Java Android WebView. The phone keeps local records so the group can work offline. The trade-off is that a lost phone can mean lost records. File export gives the group a separate backup.</p>
     <div class="flow"><span>React interface</span><b aria-hidden="true">→</b><span>JavaScript ledger</span><b aria-hidden="true">→</b><span>Local records</span><b aria-hidden="true">→</b><span>Optional export</span></div>
     <div class="split">
-      <div><h2>A balance is not a bill</h2><p>Ahmed owes Rs. 700 after paying Rs. 300. Hassan owes Rs. 1,000. Carrying the group’s Rs. 1,700 into the next month creates an opening balance and locks the previous ledger. New spending starts at zero.</p></div>
-      <div><h2>Release checks</h2><p>Version 2.2.0 passed 46 automated tests. The release notes flag a payment display issue and outstanding device tests for Bluetooth, file backup and crash recovery.</p><a href="https://github.com/subhaan077/hisaab/releases/tag/v2.2.0">Read release notes ↗</a></div>
+      <div><h2>Starting the next month</h2><p>Ahmed owes Rs. 700 after paying Rs. 300. Hassan owes Rs. 1,000. Carrying the group’s Rs. 1,700 into the next month creates an opening balance and locks the previous ledger. New spending starts at zero.</p></div>
+      <div><h2>Release checks</h2><p>Version 2.2.1 passed 50 automated tests. The payment card now separates instalments from changes to the balance. Undoing a payment in a future month keeps the ledger in date order. Bluetooth, file backups and crash recovery still need physical device tests.</p><a href="https://github.com/subhaan077/hisaab/releases/tag/v2.2.1">Read release notes ↗</a></div>
     </div>
   </section>
   <section>
@@ -77,6 +77,6 @@
     <div class="actions"><a href="./?project=khata#screens">Explore the gallery →</a><a href="craft.html">Next project · Cutie’s Craft →</a></div>
   </section>
 </main>
-<footer class="wrap"><span>Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="#main">Back to top ↑</a></footer>
+<footer class="wrap"><span>Abdul Subhaan · Pakistan</span><a href="https://github.com/subhaan077/subhaan077.github.io">Portfolio code ↗</a><a href="#main">Back to top ↑</a></footer>
 </body>
 </html>

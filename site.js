@@ -150,7 +150,7 @@ function visual(p) {
   return cover
 }
 
-function projectPanel(project, index, total) {
+function projectPanel(project, index) {
   const article = element('article')
   article.dataset.project = project.id
   const description = element('div','','description')
@@ -176,7 +176,7 @@ function projectPanel(project, index, total) {
   const under = element('div','','under')
   if (project.study) under.append(link(project.study,'Case study ↗'))
   if (['khata','craft'].includes(project.id)) under.append(link('#screens','All screens ↗'))
-  under.append(element('span', number + ' / ' + String(total).padStart(2,'0')))
+  under.hidden = !under.childElementCount
   article.append(visual(project),description,under)
   return article
 }
@@ -188,15 +188,24 @@ function setupWork({projects,skills}) {
   const gallery = setupGallery()
   const section = byId('screens')
   for (const p of projects) select.add(new Option(p.title,p.id))
-  document.querySelector('.picker').hidden = false
+  document.querySelector('.browse').hidden = false
+  for (const [id, delta] of [['work-prev',-1], ['work-next',1]]) {
+    const button = byId(id)
+    button.hidden = projects.length < 2
+    button.onclick = () => {
+      select.selectedIndex = wrapIndex(select.selectedIndex + delta, projects.length)
+      select.dispatchEvent(new Event('change'))
+    }
+  }
   byId('fallback').hidden = true
   function display(id) {
     const index = Math.max(0,projects.findIndex(p => p.id === id))
     const p = projects[index]
     select.value = p.id
-    stage.replaceChildren(projectPanel(p,index,projects.length))
+    stage.replaceChildren(projectPanel(p,index))
     if (p.id === 'contrast') setupLab()
-    byId('project-status').textContent = p.title + ' selected'
+    byId('work-count').textContent = [index+1, projects.length].map(n => String(n).padStart(2,'0')).join(' / ')
+    byId('project-status').textContent = p.title + ', project ' + (index+1) + ' of ' + projects.length
     section.hidden = true
   }
   function url(hash) {

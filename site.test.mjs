@@ -84,3 +84,19 @@ test('editor rejects incomplete fields and pairs', () => {
   sample.link = ''
   assert.throws(() => validate(data), /project link/)
 })
+
+test('project controls use accessible names and unique targets', () => {
+  const html = read('index.html')
+  for (const direction of ['Previous', 'Next']) {
+    assert.ok(html.includes('aria-controls="stage" aria-label="' + direction + ' project"'))
+  }
+  assert.equal(html.match(/id="stage"/g)?.length, 1)
+  assert.match(html, /label for="project"/)
+  assert.match(html, /role="status" id="project-status"/)
+})
+
+test('public pages and project entries do not expose private files or repo links', () => {
+  for (const page of ['index.html','craft.html','hisaab.html','portfolio.json','README.md']) {
+    assert.doesNotMatch(read(page), /\.pdf\b|github\.com\/subhaan077\/(?:hisaab-private|cutiescraft-next)\b/i)
+  }
+})
